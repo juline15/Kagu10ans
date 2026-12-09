@@ -25,15 +25,23 @@ const {
     <meta property="og:image" content="/images/shogun-affiche.webp" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- Polices : General Sans (Fontshare) et Dela Gothic One (Google Fonts) -->
+    <!-- Polices : Satoshi Variable (Fontshare) et Dela Gothic One pour les kanji (Google Fonts) -->
     <link rel="preconnect" href="https://api.fontshare.com" />
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap"
+      rel="stylesheet"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Signale que JS est actif : les éléments [data-reveal] partent cachés -->
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body class="grain bg-nuit font-sans text-blanc antialiased">
     <Header />

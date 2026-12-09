@@ -9,8 +9,9 @@
   --color-nuit: #0e1b2d;
   --color-blanc: #ffffff;
 
-  --font-sans: "General Sans", system-ui, sans-serif;
-  --font-jp: "Dela Gothic One", "General Sans", sans-serif;
+  /* Satoshi pour les lettres latines, Dela Gothic One prend le relais pour les kanji */
+  --font-sans: "Satoshi", system-ui, sans-serif;
+  --font-jp: "Satoshi", "Dela Gothic One", sans-serif;
 }
 
 html {
@@ -19,18 +20,39 @@ html {
 }
 
 /* Lenis (défilement fluide) */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
 
-::selection { background: var(--color-rose); color: var(--color-nuit); }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-rose);
+  color: var(--color-nuit);
+}
 
 /* Le titre « imprimé » de l'affiche : texte blanc, ombres bleue et rose décalées */
+.titre-affiche,
+.titre-affiche-laque {
+  font-weight: 900;
+  font-synthesis: none;
+  /* évite un faux gras sur les kanji */
+  letter-spacing: -0.01em;
+}
+
 .titre-affiche {
   font-family: var(--font-jp);
   color: var(--color-blanc);
   text-shadow: 0.05em 0.05em 0 var(--color-bleu), -0.03em -0.02em 0 var(--color-rose);
 }
+
 .titre-affiche-laque {
   font-family: var(--font-jp);
   color: var(--color-blanc);
@@ -39,7 +61,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Kanji en contour */
 .kanji-contour {
-  font-family: var(--font-jp);
+  font-family: "Dela Gothic One", sans-serif;
   color: transparent;
   -webkit-text-stroke: 2px var(--trait, #ffbaba);
 }
@@ -57,7 +79,13 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Les éléments animés sont cachés au départ, GSAP les révèle.
    Sans JavaScript ou avec « réduire les animations », tout reste visible. */
-.js [data-reveal] { opacity: 0; }
+.js [data-reveal] {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
