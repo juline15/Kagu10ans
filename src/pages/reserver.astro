@@ -1,0 +1,229 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { event, jours, creneaux, modes, formatJour } from "../data/event.js";
+
+const etape = "flex items-baseline gap-4 text-2xl font-semibold md:text-3xl";
+const num = "font-jp text-rose text-lg";
+// Style commun des « cartes » radio : la carte change de couleur quand elle est cochée
+const choix =
+  "relative cursor-pointer rounded-xl border border-blanc/15 bg-blanc/[0.03] transition hover:border-rose/70 has-[:checked]:border-rose has-[:checked]:bg-rose has-[:checked]:text-nuit has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-bleu";
+const champ =
+  "w-full rounded-xl border border-blanc/15 bg-blanc/[0.04] px-4 py-3.5 text-blanc placeholder:text-blanc/35 outline-none transition focus:border-rose";
+---
+
+<Layout title="Réserver · L'escape game des 10 ans de Kagu" description="Réservez gratuitement le créneau de votre équipe pour l'escape game des 10 ans de Kagu.">
+  <section class="relative overflow-hidden pb-14 pt-36 md:pt-44">
+    <p class="book-bg pointer-events-none absolute -right-10 top-16 font-jp text-[38vw] leading-none text-laque/40 md:text-[22vw]" aria-hidden="true">予約</p>
+    <div class="relative mx-auto max-w-7xl px-5 md:px-10">
+      <p class="book-in text-xs font-semibold uppercase tracking-[0.3em] text-rose">{event.prix} · {event.duree} · {event.joueurs} joueurs</p>
+      <h1 class="book-in titre-affiche mt-4 text-5xl leading-tight md:text-8xl">Réservez votre<br />créneau</h1>
+      <p class="book-in mt-6 max-w-xl text-lg text-blanc/75">Du {event.debut} au {event.fin}. Choisissez un jour, une heure et votre mode de jeu : on s'occupe du reste.</p>
+    </div>
+  </section>
+
+  <section class="pb-32">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-[1fr_340px]">
+      <!-- Formulaire Netlify : les réservations arrivent dans l'onglet « Forms » de Netlify -->
+      <form name="reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-16" data-form>
+        <input type="hidden" name="form-name" value="reservation" />
+        <p class="hidden"><label>Ne pas remplir : <input name="bot-field" /></label></p>
+
+        <!-- 1. Jour -->
+        <fieldset class="book-step">
+          <legend class={etape}><span class={num}>01</span>Le jour</legend>
+          <div class="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
+            {jours.map((iso) => {
+              const f = formatJour(iso);
+              return (
+                <label class={choix + " flex flex-col items-center px-2 py-4 text-center"}>
+                  <input type="radio" name="jour" value={f.long} data-iso={iso} required class="sr-only" />
+                  <span class="text-xs font-semibold uppercase tracking-widest opacity-70">{f.jour}</span>
+                  <span class="font-jp text-3xl">{f.num}</span>
+                  <span class="text-xs opacity-70">{f.mois}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <!-- 2. Créneau -->
+        <fieldset class="book-step">
+          <legend class={etape}><span class={num}>02</span>L'heure</legend>
+          <p class="mt-2 text-sm text-blanc/55">Arrivez 10 minutes avant : le briefing commence à l'heure.</p>
+          <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {creneaux.map((h) => (
+              <label class={choix + " px-4 py-4 text-center"}>
+                <input type="radio" name="creneau" value={h} required class="sr-only" />
+                <span class="text-xl font-semibold">{h.replace(":", " h ")}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 3. Mode -->
+        <fieldset class="book-step">
+          <legend class={etape}><span class={num}>03</span>Le mode de jeu</legend>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            {modes.map((m) => (
+              <label class={choix + " block overflow-hidden p-6"}>
+                <input type="radio" name="mode" value={m.nom} required class="sr-only" />
+                <span class="pointer-events-none absolute -bottom-4 right-3 font-jp text-7xl opacity-15" aria-hidden="true">{m.jp}</span>
+                <span class="block text-2xl font-semibold">{m.nom}</span>
+                <span class="mt-1 block text-sm opacity-75">{m.pour}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 4. Équipe -->
+        <fieldset class="book-step">
+          <legend class={etape}><span class={num}>04</span>Votre fratrie</legend>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <label class="block md:col-span-2">
+              <span class="mb-2 block text-sm text-blanc/70">Nom de l'équipe</span>
+              <input name="equipe" required maxlength="40" placeholder="Les Ronin du dimanche" class={champ} />
+            </label>
+            <div class="md:col-span-2">
+              <span class="mb-2 block text-sm text-blanc/70">Nombre de joueurs</span>
+              <div class="grid grid-cols-4 gap-3">
+                {[2, 3, 4, 5].map((n) => (
+                  <label class={choix + " py-3 text-center text-lg font-semibold"}>
+                    <input type="radio" name="joueurs" value={n} required class="sr-only" />{n}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <label class="block">
+              <span class="mb-2 block text-sm text-blanc/70">Prénom et nom</span>
+              <input name="nom" required autocomplete="name" class={champ} />
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm text-blanc/70">Téléphone</span>
+              <input name="telephone" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78" class={champ} />
+            </label>
+            <label class="block md:col-span-2">
+              <span class="mb-2 block text-sm text-blanc/70">E-mail</span>
+              <input name="email" type="email" required autocomplete="email" class={champ} />
+            </label>
+            <label class="flex gap-3 text-sm text-blanc/70 md:col-span-2">
+              <input type="checkbox" name="consentement" value="oui" required class="mt-0.5 size-5 shrink-0 accent-rose" />
+              J'accepte que Kagu utilise ces informations uniquement pour gérer ma réservation à l'escape game.
+            </label>
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit" class="w-full rounded-full bg-rose px-8 py-5 text-lg font-semibold text-nuit transition hover:bg-blanc disabled:opacity-50 md:w-auto" data-submit>
+            Confirmer ma réservation
+          </button>
+          <p class="mt-3 hidden text-sm text-rose" data-error role="alert"></p>
+        </div>
+      </form>
+
+      <!-- Récapitulatif (collant sur grand écran) -->
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="book-recap rounded-2xl bg-laque p-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">Votre réservation</p>
+          <dl class="mt-6 space-y-4">
+            {[["jour", "Jour"], ["creneau", "Heure"], ["mode", "Mode"], ["joueurs", "Joueurs"], ["equipe", "Équipe"]].map(([k, l]) => (
+              <div class="flex items-baseline justify-between gap-4 border-b border-blanc/15 pb-3">
+                <dt class="text-sm text-blanc/60">{l}</dt>
+                <dd class="text-right font-semibold" data-recap={k}>—</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-6 text-sm text-blanc/70">Gratuit. Moins de 45 minutes ? Un bon de −20 % et une miniature Kagu par joueur vous attendent.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Confirmation, affichée après l'envoi -->
+  <div class="fixed inset-0 z-[70] hidden items-center justify-center bg-nuit/95 p-5 backdrop-blur" data-success role="dialog" aria-modal="true" aria-labelledby="ok-title">
+    <div class="relative max-w-lg text-center">
+      <div class="ok-seal mx-auto flex size-36 items-center justify-center rounded-full border-4 border-rose font-jp text-5xl text-rose">予約</div>
+      <h2 id="ok-title" class="ok-in titre-affiche mt-8 text-5xl">C'est réservé !</h2>
+      <p class="ok-in mt-4 text-lg text-blanc/80" data-success-text></p>
+      <p class="ok-in mt-3 text-sm text-blanc/50" data-local-note hidden>Test en local : la réservation sera réellement envoyée une fois le site en ligne sur Netlify.</p>
+      <a href="/" class="ok-in mt-8 inline-block rounded-full bg-rose px-7 py-4 font-semibold text-nuit">Retour au site</a>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { gsap, reduceMotion } from "../scripts/motion.js";
+
+  const form = document.querySelector("[data-form]");
+  const submit = document.querySelector("[data-submit]");
+  const error = document.querySelector("[data-error]");
+  const success = document.querySelector("[data-success]");
+
+  // Entrée de page
+  if (!reduceMotion) {
+    gsap.from(".book-in", { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out" });
+    gsap.from(".book-bg", { x: 120, opacity: 0, duration: 1.6, ease: "power3.out" });
+    gsap.from(".book-step, .book-recap", { y: 50, opacity: 0, duration: 0.9, stagger: 0.1, delay: 0.3, ease: "power3.out" });
+  }
+
+  // Met à jour le récapitulatif à chaque choix
+  const updateRecap = () => {
+    const data = new FormData(form);
+    document.querySelectorAll("[data-recap]").forEach((dd) => {
+      const v = data.get(dd.dataset.recap);
+      const txt = v ? String(v) : "—";
+      if (dd.textContent !== txt) {
+        dd.textContent = txt;
+        if (!reduceMotion && v) gsap.fromTo(dd, { y: 8, opacity: 0, color: "#FFBABA" }, { y: 0, opacity: 1, color: "#FFFFFF", duration: 0.5 });
+      }
+    });
+  };
+  form.addEventListener("change", updateRecap);
+  form.addEventListener("input", updateRecap);
+
+  // Petit rebond sur la carte choisie
+  form.addEventListener("change", (e) => {
+    if (e.target.type === "radio" && !reduceMotion) {
+      gsap.fromTo(e.target.closest("label"), { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
+    }
+  });
+
+  // Envoi vers Netlify Forms sans quitter la page
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    error.classList.add("hidden");
+    submit.disabled = true;
+    submit.textContent = "Envoi…";
+
+    const data = new FormData(form);
+    const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data).toString(),
+      });
+      if (!res.ok && !isLocal) throw new Error(res.status);
+      showSuccess(data, isLocal && !res.ok);
+    } catch (err) {
+      if (isLocal) return showSuccess(data, true);
+      error.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.";
+      error.classList.remove("hidden");
+      submit.disabled = false;
+      submit.textContent = "Confirmer ma réservation";
+    }
+  });
+
+  function showSuccess(data, local) {
+    document.querySelector("[data-success-text]").textContent =
+      `L'équipe « ${data.get("equipe")} » est attendue le ${data.get("jour")} à ${data.get("creneau").replace(":", " h ")}, en mode ${data.get("mode")}. Présentez-vous 10 minutes avant le début de la partie.`;
+    document.querySelector("[data-local-note]").hidden = !local;
+    success.classList.replace("hidden", "flex");
+    if (!reduceMotion) {
+      gsap.timeline()
+        .from(success, { opacity: 0, duration: 0.4 })
+        .from(".ok-seal", { scale: 2.5, rotate: -25, opacity: 0, duration: 0.6, ease: "back.out(1.6)" })
+        .from(".ok-in", { y: 30, opacity: 0, stagger: 0.1, duration: 0.6, ease: "power3.out" }, "-=0.2");
+    }
+  }
+</script>

@@ -1,0 +1,31 @@
+---
+// Bandeau de texte qui défile en boucle (animation CSS, légère)
+interface Props {
+  text: string;
+  class?: string;
+  speed?: number; // durée d'un tour en secondes
+  reverse?: boolean;
+}
+const { text, class: cls = "", speed = 30, reverse = false } = Astro.props;
+const items = Array.from({ length: 6 });
+---
+
+<div class="marquee overflow-hidden whitespace-nowrap">
+  <div class:list={["marquee-track inline-flex", cls]} style={`--speed:${speed}s; --dir:${reverse ? "reverse" : "normal"}`}>
+    {items.map(() => <span class="px-6">{text}</span>)}
+    {items.map(() => <span class="px-6" aria-hidden="true">{text}</span>)}
+  </div>
+</div>
+
+<style>
+  .marquee-track {
+    animation: defile var(--speed) linear infinite;
+    animation-direction: var(--dir);
+  }
+  @keyframes defile {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+</style>

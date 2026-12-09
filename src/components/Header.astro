@@ -1,0 +1,38 @@
+---
+const path = Astro.url.pathname;
+const onBooking = path.startsWith("/reserver");
+---
+
+<header class="fixed inset-x-0 top-0 z-50 mix-blend-normal" data-header>
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
+    <a href="/" class="group flex items-baseline gap-3" aria-label="Accueil">
+      <span class="font-jp text-xl tracking-wide">家具</span>
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rose">Kagu · 10 ans</span>
+    </a>
+    <nav class="flex items-center gap-6 text-sm font-medium">
+      {!onBooking && (
+        <>
+          <a href="#histoire" class="hidden opacity-80 transition hover:opacity-100 md:inline">L'histoire</a>
+          <a href="#voyage" class="hidden opacity-80 transition hover:opacity-100 md:inline">Le voyage</a>
+          <a href="#infos" class="hidden opacity-80 transition hover:opacity-100 md:inline">Infos</a>
+        </>
+      )}
+      {onBooking ? (
+        <a href="/" class="rounded-full border border-blanc/30 px-5 py-2.5 transition hover:border-rose hover:text-rose">← Retour au site</a>
+      ) : (
+        <a href="/reserver" class="rounded-full bg-rose px-5 py-2.5 font-semibold text-nuit transition hover:bg-blanc">Réserver</a>
+      )}
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Le header prend un fond dès qu'on quitte le haut de page
+  const header = document.querySelector("[data-header]");
+  const onScroll = () => {
+    header?.classList.toggle("bg-nuit/85", window.scrollY > 40);
+    header?.classList.toggle("backdrop-blur", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>

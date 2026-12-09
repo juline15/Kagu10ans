@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Kagu · L'escape game des 10 ans",
+  description = "Pour ses 10 ans, Kagu transforme son magasin en Japon du XIIe siècle. Un escape game gratuit d'une heure, du 19 février au 11 mars 2028.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/shogun-affiche.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Polices : General Sans (Fontshare) et Dela Gothic One (Google Fonts) -->
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet" />
+
+    <!-- Signale que JS est actif : les éléments [data-reveal] partent cachés -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body class="grain bg-nuit font-sans text-blanc antialiased">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  import { initMotion } from "../scripts/motion.js";
+  initMotion();
+</script>

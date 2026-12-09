@@ -1,0 +1,328 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Marquee from "../components/Marquee.astro";
+import { event, villages, modes } from "../data/event.js";
+
+// Lignes de texte japonais en fond, comme sur l'affiche
+const ligneJP = "「家具」十周年を記念して 2月 各店舗にて 特別イベント 脱出ゲーム ";
+const lignesFond = Array.from({ length: 9 });
+
+const synopsis =
+  "Dans un petit village au pied des montagnes, une fratrie voit ses parents assassinés sur ordre du shogun, un tyran qui gouverne par la peur. Sans rien d'autre que leur courage, les frères et sœurs prennent la route pour les venger. Dix villages les séparent de la forteresse. Dans cinq d'entre eux, un villageois leur tendra la main… à condition de résoudre son énigme.";
+---
+
+<Layout>
+  <!-- ═════════════ 1. HERO ═════════════ -->
+  <section class="relative flex min-h-[100svh] items-center overflow-hidden pt-24" data-hero>
+    <!-- Texte japonais en fond -->
+    <div class="pointer-events-none absolute inset-0 flex flex-col justify-center gap-2 opacity-[0.16]" aria-hidden="true">
+      {lignesFond.map((_, i) => (
+        <p class="hero-line whitespace-nowrap font-jp text-[9vw] leading-none text-rose md:text-[5.5vw]" data-dir={i % 2 ? 1 : -1}>
+          {ligneJP.repeat(4)}
+        </p>
+      ))}
+    </div>
+
+    <!-- Bandeaux en diagonale -->
+    <div class="hero-band absolute -left-[10%] top-[18%] hidden md:block w-[120%] -rotate-[6deg] bg-gradient-to-r from-bleu/90 to-bleu/40 py-3 shadow-2xl" aria-hidden="true">
+      <Marquee text="「家具」十周年を記念して" class="titre-affiche text-3xl md:text-5xl" speed={40} />
+    </div>
+    <div class="hero-band absolute -left-[10%] bottom-[8%] w-[120%] rotate-[4deg] bg-gradient-to-r from-laque to-laque/70 py-3 shadow-2xl" aria-hidden="true">
+      <Marquee text="脱出ゲーム · ESCAPE GAME · KAGU 10 ANS ·" class="titre-affiche-laque text-2xl md:text-4xl" speed={30} reverse />
+    </div>
+
+    <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-5 md:grid-cols-[1.15fr_0.85fr] md:px-10">
+      <div>
+        <p class="hero-in mb-6 inline-block bg-nuit px-2 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-rose">
+          Kagu fête ses 10 ans · 19 févr. → 11 mars 2028
+        </p>
+        <h1 class="hero-title titre-affiche whitespace-nowrap text-[15vw] leading-[0.95] md:text-[8.5vw]" aria-label="Escape game">
+          {"脱出ゲーム".split("").map((c) => <span class="inline-block">{c}</span>)}
+        </h1>
+        <p class="hero-in mt-6 max-w-lg bg-nuit/80 text-lg leading-relaxed text-blanc/85 md:text-xl">
+          Le magasin devient le Japon du XII<sup>e</sup> siècle. Une fratrie, cinq énigmes, un shogun à vaincre. Et une heure pour y parvenir.
+        </p>
+        <div class="hero-in mt-8 flex flex-wrap gap-4">
+          <a href="/reserver" class="rounded-full bg-rose px-7 py-4 font-semibold text-nuit transition hover:-translate-y-0.5 hover:bg-blanc">Réserver ma place</a>
+          <a href="#histoire" class="rounded-full border border-blanc/40 bg-nuit/60 px-7 py-4 font-semibold transition hover:border-rose hover:text-rose">Découvrir l'histoire ↓</a>
+        </div>
+      </div>
+
+      <figure class="hero-poster relative mx-auto w-[70%] max-w-sm md:w-full">
+        <div class="absolute -inset-4 -z-10 rounded-full bg-rose/20 blur-3xl"></div>
+        <img src="/images/shogun-affiche.webp" alt="Affiche de l'événement : un shogun en armure devant un soleil rouge" class="w-full rotate-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,.8)] ring-1 ring-blanc/10" width="842" height="1191" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═════════════ 2. LE DRAME ═════════════ -->
+  <section id="histoire" class="relative bg-nuit" data-drame>
+    <div class="drame-pin flex min-h-[100svh] items-center">
+      <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 md:grid-cols-[auto_1fr] md:px-10">
+        <p class="drame-kanji font-jp text-7xl leading-none text-laque md:text-[11rem]" style="writing-mode: vertical-rl;" aria-hidden="true">仇討</p>
+        <div>
+          <p class="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-rose">Acte I · Le drame · Japon, fin du XII<sup>e</sup> siècle</p>
+          <p class="drame-text text-2xl font-medium leading-snug md:text-[2.6rem] md:leading-[1.2]">
+            {synopsis.split(" ").map((w) => <span class="word">{w} </span>)}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 3. LE VOYAGE (défilement horizontal) ═════════════ -->
+  <section id="voyage" class="relative overflow-hidden bg-nuit" data-voyage>
+    <div class="voyage-track flex h-[100svh] w-max">
+      <!-- Intro -->
+      <article class="voyage-panel relative flex h-full w-screen shrink-0 items-center px-5 md:px-16">
+        <svg class="pointer-events-none absolute inset-x-0 bottom-[14%] h-24 w-full" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="route" d="M0 70 C 150 10, 250 90, 400 50 S 650 10, 800 60 S 950 80, 1000 40" fill="none" stroke="#FFBABA" stroke-width="2" stroke-dasharray="6 8" />
+        </svg>
+        <div class="max-w-3xl">
+          <p class="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-rose">Acte II · Le voyage</p>
+          <h2 class="titre-affiche text-5xl leading-tight md:text-8xl">Dix villages.<br />Cinq énigmes.</h2>
+          <p class="mt-8 max-w-xl text-lg text-blanc/80 md:text-xl">
+            Chaque village est un espace du magasin. Fouillez les meubles, manipulez les objets : chaque énigme résolue vous rapporte une arme, un objet ou un savoir… et vous apprend un secret du design japonais.
+          </p>
+          <p class="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-blanc/50">Continuez à défiler →</p>
+        </div>
+      </article>
+
+      {villages.map((v, i) => (
+        <article class:list={["voyage-panel relative flex h-full w-screen shrink-0 items-center overflow-hidden px-5 md:px-16", i % 2 ? "bg-laque" : "bg-nuit"]}>
+          <span class:list={["v-kanji kanji-contour pointer-events-none absolute -right-[5vw] top-1/2 -translate-y-1/2 text-[70vw] leading-none md:right-[4vw] md:text-[38vw]", i % 2 ? "[--trait:rgba(255,186,186,.35)]" : "[--trait:rgba(80,154,255,.4)]"]} aria-hidden="true">{v.kanji}</span>
+          <div class="relative z-10 grid w-full max-w-6xl gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+            <div class="v-head">
+              <p class="font-jp text-7xl text-rose md:text-9xl">{v.n}</p>
+              <p class="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blanc/60">Village {v.n} · {v.materiau} <span class="normal-case tracking-normal">({v.kanji} {v.lecture})</span></p>
+              <h3 class="mt-2 text-4xl font-semibold md:text-6xl">{v.lieu}</h3>
+              <p class="mt-3 text-lg text-rose">{v.perso}</p>
+            </div>
+            <div class="v-body max-w-xl">
+              <blockquote class="border-l-2 border-rose pl-6 text-xl italic leading-relaxed md:text-3xl md:leading-snug">« {v.citation} »</blockquote>
+              <div class="mt-10 grid gap-6 sm:grid-cols-[1fr_auto]">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.25em] text-blanc/50">Ce que vous apprendrez</p>
+                  <p class="mt-2 text-base text-blanc/85">{v.savoir}</p>
+                </div>
+                <div class="self-start rounded-full bg-blanc px-5 py-3 text-sm font-semibold text-nuit">
+                  Récompense : {v.recompense}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ═════════════ 4. LA FORTERESSE ═════════════ -->
+  <section class="relative bg-nuit" data-fort>
+    <div class="fort-pin relative flex min-h-[100svh] items-end overflow-hidden">
+      <div class="fort-sun absolute left-1/2 top-[38%] aspect-square w-[62vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-laque" aria-hidden="true"></div>
+      <img src="/images/shogun-visage.webp" alt="Le visage du shogun sous son casque à croissant d'or" class="fort-img absolute left-1/2 top-[38%] aspect-square w-[56vmin] -translate-x-1/2 -translate-y-1/2 object-cover object-top" style="clip-path: circle(0% at 50% 50%);" width="640" height="679" />
+      <div class="absolute inset-0 bg-gradient-to-t from-nuit from-15% via-transparent via-45% to-transparent"></div>
+      <div class="relative z-10 mx-auto w-full max-w-5xl px-5 pb-14 text-center md:px-10">
+        <p class="fort-line mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-rose">Acte III · L'affrontement</p>
+        <h2 class="fort-line titre-affiche text-4xl md:text-7xl">Le shogun vous attend.</h2>
+        <p class="fort-line mx-auto mt-4 max-w-2xl text-lg italic text-blanc/85 md:text-xl">« Vous êtes venus jusqu'ici avec des armes de paysans. Elles ne suffiront pas. »</p>
+        <p class="fort-line mx-auto mt-3 max-w-xl text-sm text-blanc/60">Dans sa forteresse, seuls ceux qui ont retenu les leçons du voyage trouveront le code de son coffre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 5. DÉROULÉ ═════════════ -->
+  <section class="bg-blanc py-28 text-nuit md:py-36">
+    <div class="mx-auto max-w-7xl px-5 md:px-10">
+      <p data-reveal class="text-xs font-semibold uppercase tracking-[0.3em] text-laque">Votre partie</p>
+      <h2 data-reveal class="mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">Une heure, trois actes, tout le magasin.</h2>
+      <div class="mt-16 grid gap-px overflow-hidden rounded-2xl bg-nuit/10 md:grid-cols-3">
+        {[
+          ["5 min", "Le drame", "Le maître du jeu vous raconte l'histoire de la fratrie et vous remet le rouleau du voyage. Le chrono démarre."],
+          ["≈ 40 min", "Le voyage", "Cinq villages répartis sur deux étages, cinq énigmes à résoudre en équipe. Chacun trouve sa place : observer, fouiller, assembler."],
+          ["≈ 10 min", "L'affrontement", "Dans la forteresse, déposez vos récompenses et répondez au poème du shogun pour libérer le pays."],
+        ].map(([t, n, d], i) => (
+          <div data-reveal data-delay={i * 0.12} class="bg-blanc p-8 md:p-10">
+            <p class="font-jp text-5xl text-bleu">{t}</p>
+            <p class="mt-6 text-2xl font-semibold">{n}</p>
+            <p class="mt-3 text-nuit/70">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 6. INFOS PRATIQUES ═════════════ -->
+  <section id="infos" class="bg-nuit py-28 md:py-36">
+    <div class="mx-auto max-w-7xl px-5 md:px-10">
+      <p data-reveal class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">Infos pratiques</p>
+      <h2 data-reveal class="mt-3 text-4xl font-semibold md:text-6xl">Prêts pour le voyage ?</h2>
+
+      <div class="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
+        {[
+          [event.duree, "de jeu"],
+          [event.joueurs, "joueurs par équipe"],
+          [event.age, "en mode Voyageur"],
+          [event.prix, "sur réservation"],
+        ].map(([a, b], i) => (
+          <div data-reveal data-delay={i * 0.08} class="border-t border-blanc/20 pt-5">
+            <p class="font-jp text-3xl text-rose md:text-5xl">{a}</p>
+            <p class="mt-2 text-sm text-blanc/60">{b}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3 data-reveal class="mt-24 text-2xl font-semibold md:text-3xl">Deux façons de jouer</h3>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {modes.map((m, i) => (
+          <div data-reveal data-delay={i * 0.12} class:list={["relative overflow-hidden rounded-2xl p-8 md:p-10", i ? "bg-laque" : "bg-bleu text-nuit"]}>
+            <span class="pointer-events-none absolute -bottom-6 right-4 font-jp text-[9rem] leading-none opacity-15" aria-hidden="true">{m.jp}</span>
+            <p class="text-xs font-semibold uppercase tracking-[0.3em] opacity-70">Mode</p>
+            <p class="mt-1 text-4xl font-semibold">{m.nom}</p>
+            <p class="mt-2 font-medium opacity-80">{m.pour}</p>
+            <ul class="relative mt-6 space-y-2">
+              {m.details.map((d) => <li class="flex gap-3"><span aria-hidden="true">—</span>{d}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 7. LES LOTS ═════════════ -->
+  <section class="bg-rose py-28 text-nuit md:py-36" data-lots>
+    <div class="mx-auto max-w-7xl px-5 md:px-10">
+      <p data-reveal class="text-xs font-semibold uppercase tracking-[0.3em] text-laque">Les récompenses</p>
+      <h2 data-reveal class="mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">Battez le chrono, repartez avec un cadeau.</h2>
+
+      <!-- Barre du chrono -->
+      <div class="relative mt-16 h-3 rounded-full bg-nuit/15" aria-hidden="true">
+        <div class="lots-fill absolute inset-y-0 left-0 w-full origin-left rounded-full bg-gradient-to-r from-laque via-laque to-bleu" style="transform: scaleX(0)"></div>
+        <span class="absolute left-[75%] top-1/2 h-8 w-0.5 -translate-y-1/2 bg-nuit"></span>
+      </div>
+      <div class="relative mt-3 flex justify-between text-sm font-semibold">
+        <span>0 min</span><span class="absolute left-[75%] -translate-x-1/2">45 min</span><span>60 min</span>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-[3fr_1fr]">
+        <div data-reveal class="rounded-2xl bg-nuit p-8 text-blanc md:p-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">Palier 1 · moins de 45 minutes</p>
+          <p class="mt-4 text-3xl font-semibold md:text-4xl">Un bon d'achat de −20 % pour l'équipe</p>
+          <p class="mt-2 text-lg text-blanc/75">et une miniature d'un meuble Kagu pour chaque joueur.</p>
+        </div>
+        <div data-reveal data-delay="0.12" class="rounded-2xl bg-blanc p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-laque">Palier 2 · 45 à 60 min</p>
+          <p class="mt-4 text-2xl font-semibold">Un tote bag et un carnet</p>
+          <p class="mt-2 text-nuit/70">de l'événement pour chaque joueur.</p>
+        </div>
+      </div>
+      <p data-reveal class="mt-6 text-sm text-nuit/70">Le chrono s'arrête à l'ouverture du coffre du shogun. Les indices demandés ajoutent du temps.</p>
+    </div>
+  </section>
+
+  <!-- ═════════════ 8. APPEL FINAL ═════════════ -->
+  <section class="relative overflow-hidden bg-nuit py-32 md:py-44" data-final>
+    <div class="final-sun absolute left-1/2 top-1/2 aspect-square w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-laque" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-4xl px-5 text-center">
+      <p data-reveal class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">Du {event.debut} au {event.fin}</p>
+      <h2 data-reveal class="titre-affiche mt-6 text-6xl leading-tight md:text-9xl">À vous de jouer.</h2>
+      <p data-reveal class="mx-auto mt-6 max-w-xl text-lg text-blanc/80">8 créneaux par jour, du mercredi au samedi. Les places partent vite : réservez celle de votre fratrie.</p>
+      <a data-reveal href="/reserver" class="mt-10 inline-block rounded-full bg-rose px-9 py-5 text-lg font-semibold text-nuit transition hover:-translate-y-0.5 hover:bg-blanc">Choisir mon créneau</a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { gsap, ScrollTrigger, reduceMotion } from "../scripts/motion.js";
+
+  if (!reduceMotion) {
+    // ── Hero : entrée ──
+    const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+    intro
+      .from(".hero-band", { xPercent: (i) => (i ? 30 : -30), opacity: 0, duration: 1.4, stagger: 0.1 })
+      .from(".hero-title span", { yPercent: 110, opacity: 0, rotate: 8, duration: 1, stagger: 0.07 }, 0.2)
+      .from(".hero-in", { y: 30, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.6)
+      .from(".hero-poster", { y: 80, rotate: 10, opacity: 0, duration: 1.4 }, 0.4);
+
+    // Lignes japonaises qui glissent en continu
+    gsap.utils.toArray(".hero-line").forEach((line) => {
+      const dir = Number(line.dataset.dir);
+      gsap.fromTo(line, { xPercent: dir > 0 ? -25 : 0 }, { xPercent: dir > 0 ? 0 : -25, duration: 60, ease: "none", repeat: -1 });
+    });
+
+    // Parallaxe du hero au scroll
+    const heroST = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true };
+    gsap.to(".hero-poster", { yPercent: -25, rotate: -4, scrollTrigger: heroST });
+    gsap.to(".hero-band", { yPercent: (i) => (i ? 120 : -160), scrollTrigger: heroST });
+    gsap.to(".hero-title", { yPercent: 30, opacity: 0.2, scrollTrigger: heroST });
+
+    // ── Le drame : les mots s'allument au fil du scroll ──
+    const words = gsap.utils.toArray(".drame-text .word");
+    gsap.set(words, { opacity: 0.12 });
+    gsap.timeline({
+      scrollTrigger: { trigger: ".drame-pin", start: "top top", end: "+=160%", pin: true, scrub: 0.6 },
+    })
+      .from(".drame-kanji", { yPercent: 30, opacity: 0, duration: 0.3 }, 0)
+      .to(words, { opacity: 1, stagger: 0.05, ease: "none" }, 0);
+
+    // ── Le voyage : défilement horizontal ──
+    const track = document.querySelector(".voyage-track");
+    const distance = () => track.scrollWidth - window.innerWidth;
+    const horizontal = gsap.to(track, {
+      x: () => -distance(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: "[data-voyage]",
+        start: "top top",
+        end: () => "+=" + distance(),
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    // La route en pointillés se dessine
+    const route = document.querySelector(".route");
+    const len = route.getTotalLength();
+    gsap.fromTo(route, { strokeDashoffset: len }, {
+      strokeDashoffset: 0, ease: "none",
+      scrollTrigger: { trigger: "[data-voyage]", start: "top bottom", end: "top top", scrub: true },
+    });
+
+    // Animations de chaque village, synchronisées avec le défilement horizontal
+    gsap.utils.toArray(".voyage-panel").slice(1).forEach((panel) => {
+      const st = { trigger: panel, containerAnimation: horizontal, start: "left 75%", end: "left 15%", scrub: true };
+      gsap.from(panel.querySelector(".v-kanji"), { scale: 0.6, rotate: -15, opacity: 0, ease: "none", scrollTrigger: st });
+      gsap.from(panel.querySelector(".v-head"), { x: 120, opacity: 0, ease: "none", scrollTrigger: st });
+      gsap.from(panel.querySelector(".v-body"), { x: 240, opacity: 0, ease: "none", scrollTrigger: st });
+    });
+
+    // ── La forteresse : le shogun apparaît dans le soleil ──
+    gsap.timeline({
+      scrollTrigger: { trigger: ".fort-pin", start: "top top", end: "+=150%", pin: true, scrub: 0.8 },
+    })
+      .from(".fort-sun", { scale: 0.2, opacity: 0, duration: 0.4 })
+      .to(".fort-img", { clipPath: "circle(50% at 50% 50%)", duration: 0.6 }, 0.15)
+      .from(".fort-line", { y: 40, opacity: 0, stagger: 0.12, duration: 0.3 }, 0.45);
+
+    // ── Les lots : la barre du chrono se remplit ──
+    gsap.to(".lots-fill", {
+      scaleX: 1, ease: "none",
+      scrollTrigger: { trigger: "[data-lots]", start: "top 70%", end: "center 50%", scrub: true },
+    });
+
+    // ── Appel final : le soleil grossit ──
+    gsap.from(".final-sun", {
+      scale: 0.3, ease: "none",
+      scrollTrigger: { trigger: "[data-final]", start: "top bottom", end: "center center", scrub: true },
+    });
+
+    // Recalcule les positions quand les polices sont chargées
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  } else {
+    document.querySelector(".fort-img")?.style.setProperty("clip-path", "circle(50% at 50% 50%)");
+    document.querySelector(".lots-fill")?.style.setProperty("transform", "scaleX(1)");
+    // Sans animation, le voyage se parcourt avec une barre de défilement horizontale
+    document.querySelector("[data-voyage]")?.style.setProperty("overflow-x", "auto");
+  }
+</script>
