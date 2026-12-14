@@ -1,0 +1,48 @@
+---
+// Miniature 3D d'un meuble Kagu (fichier .glb dans public/models),
+// affichée avec <model-viewer> de Google : on peut la faire tourner à la souris ou au doigt.
+interface Props {
+  src: string;
+  nom: string;
+  alt: string;
+  orbit?: string; // angle et distance de la caméra : "rotation inclinaison distance"
+}
+const { src, nom, alt, orbit = "30deg 72deg 110%" } = Astro.props;
+---
+
+<figure class="group relative aspect-square overflow-hidden rounded-xl bg-blanc/[0.06] ring-1 ring-blanc/10">
+  <div class="pointer-events-none absolute inset-x-6 top-1/2 aspect-square -translate-y-1/2 rounded-full bg-rose/15 blur-2xl"></div>
+  <model-viewer
+    src={src}
+    alt={alt}
+    camera-controls
+    auto-rotate
+    auto-rotate-delay="0"
+    rotation-per-second="5deg"
+    interaction-prompt="none"
+    disable-zoom
+    shadow-intensity="1"
+    environment-image="neutral"
+    exposure="1.1"
+    loading="lazy"
+    camera-orbit={orbit}
+    class="absolute inset-0 block h-full w-full"
+  ></model-viewer>
+  <figcaption class="absolute bottom-3 left-4 flex items-baseline gap-2">
+    <span class="text-lg font-semibold">{nom}</span>
+    <span class="text-xs text-blanc/50">miniature · tournez-la</span>
+  </figcaption>
+</figure>
+
+<script>
+  import "@google/model-viewer";
+</script>
+
+<style>
+  model-viewer {
+    --poster-color: transparent;
+    background: transparent;
+    cursor: grab;
+  }
+  model-viewer:active { cursor: grabbing; }
+</style>

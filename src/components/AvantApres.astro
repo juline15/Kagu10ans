@@ -1,0 +1,115 @@
+---
+// Comparateur « avant / pendant » : on fait glisser la poignée pour voir le magasin se transformer.
+// L'image « pendant » est posée par-dessus et découpée (clip-path) selon la position de la poignée.
+interface Props {
+  avant: string;
+  apres: string;
+  altAvant: string;
+  altApres: string;
+}
+const { avant, apres, altAvant, altApres } = Astro.props;
+---
+
+<div
+  class="ba relative aspect-[4/5] w-full select-none overflow-hidden rounded-2xl bg-nuit sm:aspect-video"
+  style="--pos: 50%;"
+  data-ba
+>
+  <img
+    src={avant}
+    alt={altAvant}
+    class="absolute inset-0 h-full w-full object-cover"
+    width="1920"
+    height="1080"
+    loading="lazy"
+    draggable="false"
+  />
+  <img
+    src={apres}
+    alt={altApres}
+    class="ba-apres absolute inset-0 h-full w-full object-cover"
+    width="1920"
+    height="1080"
+    loading="lazy"
+    draggable="false"
+  />
+
+  <span class="pointer-events-none absolute left-4 top-4 rounded-full bg-blanc/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-nuit">
+    Kagu au quotidien
+  </span>
+  <span class="pointer-events-none absolute right-4 top-4 rounded-full bg-laque px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-blanc">
+    Kagu à l'heure du shogun
+  </span>
+
+  <!-- Poignée -->
+  <div class="ba-handle pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-blanc shadow-[0_0_20px_rgba(0,0,0,.5)]">
+    <span class="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-blanc text-nuit shadow-xl">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 6-6 6 6 6M15 6l6 6-6 6" />
+      </svg>
+    </span>
+  </div>
+
+  <!-- Curseur invisible par-dessus : il gère souris, doigt et clavier (flèches) -->
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    step="0.1"
+    aria-label="Comparer le magasin en temps normal et pendant l'événement"
+    class="ba-range absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+  />
+</div>
+
+<style>
+  .ba-apres {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .ba-handle {
+    left: var(--pos);
+  }
+  .ba-range:focus-visible + * {
+    outline: none;
+  }
+  .ba:has(.ba-range:focus-visible) .ba-handle span {
+    outline: 3px solid var(--color-bleu);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from "../scripts/motion.js";
+
+  document.querySelectorAll("[data-ba]").forEach((ba) => {
+    const range = ba.querySelector(".ba-range");
+    const set = (v) => ba.style.setProperty("--pos", v + "%");
+    range.addEventListener("input", () => set(range.value));
+
+    if (reduceMotion) return;
+    // À l'arrivée dans l'écran, le rideau balaie l'image une fois pour montrer l'effet
+    const state = { v: 92 };
+    set(state.v);
+    range.value = state.v;
+    gsap.to(state, {
+      v: 50,
+      duration: 1.8,
+      ease: "power3.inOut",
+      onUpdate: () => {
+        set(state.v);
+        range.value = state.v;
+      },
+      scrollTrigger: { trigger: ba, start: "top 65%", once: true },
+    });
+  });
+</script>

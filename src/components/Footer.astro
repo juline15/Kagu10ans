@@ -1,11 +1,15 @@
 ---
 import { event } from "../data/event.js";
+import KaguLogo from "./KaguLogo.astro";
 ---
 
 <footer class="relative overflow-hidden border-t border-blanc/10 bg-nuit">
   <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 md:px-10">
     <div>
-      <p class="font-jp text-3xl">家具 <span class="text-rose">十周年</span></p>
+      <div class="flex items-center gap-4">
+        <KaguLogo class="h-16 w-auto text-blanc [--logo-kanji:var(--color-rose)]" />
+        <span class="font-jp text-2xl text-rose">十周年</span>
+      </div>
       <p class="mt-3 max-w-xs text-sm text-blanc/60">{event.titre}, du {event.debut} au {event.fin}, dans votre magasin Kagu.</p>
     </div>
     <div class="text-sm text-blanc/70">

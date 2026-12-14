@@ -17,6 +17,17 @@
 html {
   background: var(--color-nuit);
   color: var(--color-blanc);
+  font-family: var(--font-sans);
+}
+
+/* Satoshi partout, y compris dans les champs et boutons de formulaire */
+body,
+button,
+input,
+select,
+textarea,
+model-viewer {
+  font-family: var(--font-sans);
 }
 
 /* Lenis (défilement fluide) */

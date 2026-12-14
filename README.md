@@ -1,7 +1,7 @@
 # Kagu · L'escape game des 10 ans
 
 Site vitrine de l'escape game organisé pour les 10 ans de Kagu, avec une page de réservation.
-Astro + Tailwind CSS v4 + GSAP (ScrollTrigger) + Lenis. Les réservations passent par Netlify Forms.
+Astro + Tailwind CSS v4 + GSAP (ScrollTrigger) + Lenis + model-viewer (3D). Typo : Satoshi Variable. Les réservations passent par Netlify Forms.
 
 ## Structure
 
@@ -15,7 +15,8 @@ src/
 └─ pages/
    ├─ index.astro       ← le site au scroll (hero, drame, voyage horizontal, forteresse, infos, lots)
    └─ reserver.astro    ← choix du jour, de l'heure, du mode, formulaire Netlify
-public/images/          ← l'affiche du shogun
+public/images/          ← affiche du shogun, photos du magasin (avant / pendant)
+public/models/          ← miniatures 3D Tsuki et Hako (.glb)
 netlify.toml            ← commande de build pour Netlify
 ```
 

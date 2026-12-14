@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Marquee from "../components/Marquee.astro";
+import AvantApres from "../components/AvantApres.astro";
+import Miniature3D from "../components/Miniature3D.astro";
 import { event, villages, modes } from "../data/event.js";
 
 // Lignes de texte japonais en fond, comme sur l'affiche
@@ -310,6 +312,41 @@ const synopsis =
     </div>
   </section>
 
+  <!-- ═════════════ 4 bis. LE MAGASIN SE TRANSFORME ═════════════ -->
+  <section class="bg-nuit py-28 md:py-36">
+    <div class="mx-auto max-w-7xl px-5 md:px-10">
+      <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p
+            data-reveal
+            class="text-xs font-semibold uppercase tracking-[0.3em] text-rose"
+          >
+            Votre magasin, transformé
+          </p>
+          <h2
+            data-reveal
+            class="mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl"
+          >
+            Le même lieu. Une autre époque.
+          </h2>
+        </div>
+        <p data-reveal class="max-w-sm text-blanc/70">
+          Lanternes, shōji, noren et estampes : pendant trois semaines, les
+          meubles Kagu deviennent le décor du voyage. Faites glisser pour voir
+          la différence.
+        </p>
+      </div>
+      <div data-reveal class="mt-12">
+        <AvantApres
+          avant="/images/magasin-avant.webp"
+          apres="/images/magasin-pendant.webp"
+          altAvant="Le magasin Kagu en temps normal : salon, table en bois clair, étagères et lampes en papier"
+          altApres="Le même espace pendant l'événement : lanternes rouges, faux bar japonais, panneaux shōji et estampes du mont Fuji"
+        />
+      </div>
+    </div>
+  </section>
+
   <!-- ═════════════ 5. DÉROULÉ ═════════════ -->
   <section class="bg-blanc py-28 text-nuit md:py-36">
     <div class="mx-auto max-w-7xl px-5 md:px-10">
@@ -344,7 +381,7 @@ const synopsis =
           ],
         ].map(([t, n, d], i) => (
           <div data-reveal data-delay={i * 0.12} class="bg-blanc p-8 md:p-10">
-            <p class="font-jp text-5xl text-bleu">{t}</p>
+            <p class="font-jp text-5xl font-bold text-bleu">{t}</p>
             <p class="mt-6 text-2xl font-semibold">{n}</p>
             <p class="mt-3 text-nuit/70">{d}</p>
           </div>
@@ -455,7 +492,7 @@ const synopsis =
         <span>60 min</span>
       </div>
 
-      <div class="mt-12 grid gap-6 md:grid-cols-[3fr_1fr]">
+      <div class="mt-12 grid gap-6 md:grid-cols-[3fr_1fr] md:items-start">
         <div data-reveal class="rounded-2xl bg-nuit p-8 text-blanc md:p-10">
           <p class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">
             Palier 1 · moins de 45 minutes
@@ -464,8 +501,22 @@ const synopsis =
             Un bon d'achat de −20 % pour l'équipe
           </p>
           <p class="mt-2 text-lg text-blanc/75">
-            et une miniature d'un meuble Kagu pour chaque joueur.
+            et une miniature d'un meuble Kagu pour chaque joueur. À gagner :
           </p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <Miniature3D
+              src="/models/tsuki.glb"
+              nom="Tsuki"
+              alt="Miniature 3D du meuble Kagu Tsuki"
+              orbit="30deg 70deg 130%"
+            />
+            <Miniature3D
+              src="/models/hako.glb"
+              nom="Hako"
+              alt="Miniature 3D du meuble Kagu Hako"
+              orbit="35deg 75deg 105%"
+            />
+          </div>
         </div>
         <div data-reveal data-delay="0.12" class="rounded-2xl bg-blanc p-8">
           <p class="text-xs font-semibold uppercase tracking-[0.3em] text-laque">
