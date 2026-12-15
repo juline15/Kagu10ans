@@ -11,33 +11,77 @@ const champ =
   "w-full rounded-xl border border-blanc/15 bg-blanc/[0.04] px-4 py-3.5 text-blanc placeholder:text-blanc/35 outline-none transition focus:border-rose";
 ---
 
-<Layout title="Réserver · L'escape game des 10 ans de Kagu" description="Réservez gratuitement le créneau de votre équipe pour l'escape game des 10 ans de Kagu.">
+<Layout
+  title="Réserver · L'escape game des 10 ans de Kagu"
+  description="Réservez gratuitement le créneau de votre équipe pour l'escape game des 10 ans de Kagu."
+>
   <section class="relative overflow-hidden pb-14 pt-36 md:pt-44">
-    <p class="book-bg pointer-events-none absolute -right-10 top-16 font-jp text-[38vw] leading-none text-laque/40 md:text-[22vw]" aria-hidden="true">予約</p>
+    <p
+      class="book-bg pointer-events-none absolute -right-10 top-16 font-jp text-[38vw] leading-none text-laque/40 md:text-[22vw]"
+      aria-hidden="true"
+    >
+      予約
+    </p>
     <div class="relative mx-auto max-w-7xl px-5 md:px-10">
-      <p class="book-in text-xs font-semibold uppercase tracking-[0.3em] text-rose">{event.prix} · {event.duree} · {event.joueurs} joueurs</p>
-      <h1 class="book-in titre-affiche mt-4 text-5xl leading-tight md:text-8xl">Réservez votre<br />créneau</h1>
-      <p class="book-in mt-6 max-w-xl text-lg text-blanc/75">Du {event.debut} au {event.fin}. Choisissez un jour, une heure et votre mode de jeu : on s'occupe du reste.</p>
+      <p class="book-in text-xs font-semibold uppercase tracking-[0.3em] text-rose">
+        {event.prix} · {event.duree} · {event.joueurs} joueurs
+      </p>
+      <h1 class="book-in titre-affiche mt-4 text-5xl leading-tight md:text-8xl">
+        Réservez votre
+        <br />
+        créneau
+      </h1>
+      <p class="book-in mt-6 max-w-xl text-lg text-blanc/75">
+        Du {event.debut} au {event.fin}. Choisissez un jour, une heure et votre
+        mode de jeu : on s'occupe du reste.
+      </p>
     </div>
   </section>
 
   <section class="pb-32">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-[1fr_340px]">
       <!-- Formulaire Netlify : les réservations arrivent dans l'onglet « Forms » de Netlify -->
-      <form name="reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-16" data-form>
+      <form
+        name="reservation"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="space-y-16"
+        data-form
+        novalidate
+      >
         <input type="hidden" name="form-name" value="reservation" />
-        <p class="hidden"><label>Ne pas remplir : <input name="bot-field" /></label></p>
+        <p class="hidden">
+          <label>
+            Ne pas remplir : <input name="bot-field" />
+          </label>
+        </p>
 
         <!-- 1. Jour -->
         <fieldset class="book-step">
-          <legend class={etape}><span class={num}>01</span>Le jour</legend>
+          <legend class={etape}>
+            <span class={num}>01</span>Le jour
+          </legend>
           <div class="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
             {jours.map((iso) => {
               const f = formatJour(iso);
               return (
-                <label class={choix + " flex flex-col items-center px-2 py-4 text-center"}>
-                  <input type="radio" name="jour" value={f.long} data-iso={iso} required class="sr-only" />
-                  <span class="text-xs font-semibold uppercase tracking-widest opacity-70">{f.jour}</span>
+                <label
+                  class={
+                    choix + " flex flex-col items-center px-2 py-4 text-center"
+                  }
+                >
+                  <input
+                    type="radio"
+                    name="jour"
+                    value={f.long}
+                    data-iso={iso}
+                    required
+                    class="sr-only"
+                  />
+                  <span class="text-xs font-semibold uppercase tracking-widest opacity-70">
+                    {f.jour}
+                  </span>
                   <span class="font-jp text-3xl">{f.num}</span>
                   <span class="text-xs opacity-70">{f.mois}</span>
                 </label>
@@ -48,13 +92,25 @@ const champ =
 
         <!-- 2. Créneau -->
         <fieldset class="book-step">
-          <legend class={etape}><span class={num}>02</span>L'heure</legend>
-          <p class="mt-2 text-sm text-blanc/55">Arrivez 10 minutes avant : le briefing commence à l'heure.</p>
+          <legend class={etape}>
+            <span class={num}>02</span>L'heure
+          </legend>
+          <p class="mt-2 text-sm text-blanc/55">
+            Arrivez 10 minutes avant : le briefing commence à l'heure.
+          </p>
           <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {creneaux.map((h) => (
               <label class={choix + " px-4 py-4 text-center"}>
-                <input type="radio" name="creneau" value={h} required class="sr-only" />
-                <span class="text-xl font-semibold">{h.replace(":", " h ")}</span>
+                <input
+                  type="radio"
+                  name="creneau"
+                  value={h}
+                  required
+                  class="sr-only"
+                />
+                <span class="text-xl font-semibold">
+                  {h.replace(":", " h ")}
+                </span>
               </label>
             ))}
           </div>
@@ -62,12 +118,25 @@ const champ =
 
         <!-- 3. Mode -->
         <fieldset class="book-step">
-          <legend class={etape}><span class={num}>03</span>Le mode de jeu</legend>
+          <legend class={etape}>
+            <span class={num}>03</span>Le mode de jeu
+          </legend>
           <div class="mt-6 grid gap-4 md:grid-cols-2">
             {modes.map((m) => (
               <label class={choix + " block overflow-hidden p-6"}>
-                <input type="radio" name="mode" value={m.nom} required class="sr-only" />
-                <span class="pointer-events-none absolute -bottom-4 right-3 font-jp text-7xl opacity-15" aria-hidden="true">{m.jp}</span>
+                <input
+                  type="radio"
+                  name="mode"
+                  value={m.nom}
+                  required
+                  class="sr-only"
+                />
+                <span
+                  class="pointer-events-none absolute -bottom-4 right-3 font-jp text-7xl opacity-15"
+                  aria-hidden="true"
+                >
+                  {m.jp}
+                </span>
                 <span class="block text-2xl font-semibold">{m.nom}</span>
                 <span class="mt-1 block text-sm opacity-75">{m.pour}</span>
               </label>
@@ -77,92 +146,253 @@ const champ =
 
         <!-- 4. Équipe -->
         <fieldset class="book-step">
-          <legend class={etape}><span class={num}>04</span>Votre fratrie</legend>
+          <legend class={etape}>
+            <span class={num}>04</span>Votre fratrie
+          </legend>
           <div class="mt-6 grid gap-5 md:grid-cols-2">
             <label class="block md:col-span-2">
-              <span class="mb-2 block text-sm text-blanc/70">Nom de l'équipe</span>
-              <input name="equipe" required maxlength="40" placeholder="Les Ronin du dimanche" class={champ} />
+              <span class="mb-2 block text-sm text-blanc/70">
+                Nom de l'équipe
+              </span>
+              <input
+                name="equipe"
+                required
+                maxlength="40"
+                placeholder="Les Ronin du dimanche"
+                class={champ}
+              />
             </label>
             <div class="md:col-span-2">
-              <span class="mb-2 block text-sm text-blanc/70">Nombre de joueurs</span>
+              <span class="mb-2 block text-sm text-blanc/70">
+                Nombre de joueurs
+              </span>
               <div class="grid grid-cols-4 gap-3">
                 {[2, 3, 4, 5].map((n) => (
-                  <label class={choix + " py-3 text-center text-lg font-semibold"}>
-                    <input type="radio" name="joueurs" value={n} required class="sr-only" />{n}
+                  <label
+                    class={choix + " py-3 text-center text-lg font-semibold"}
+                  >
+                    <input
+                      type="radio"
+                      name="joueurs"
+                      value={n}
+                      required
+                      class="sr-only"
+                    />
+                    {n}
                   </label>
                 ))}
               </div>
             </div>
             <label class="block">
-              <span class="mb-2 block text-sm text-blanc/70">Prénom et nom</span>
+              <span class="mb-2 block text-sm text-blanc/70">
+                Prénom et nom
+              </span>
               <input name="nom" required autocomplete="name" class={champ} />
             </label>
             <label class="block">
               <span class="mb-2 block text-sm text-blanc/70">Téléphone</span>
-              <input name="telephone" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78" class={champ} />
+              <input
+                name="telephone"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder="06 12 34 56 78"
+                class={champ}
+              />
             </label>
             <label class="block md:col-span-2">
               <span class="mb-2 block text-sm text-blanc/70">E-mail</span>
-              <input name="email" type="email" required autocomplete="email" class={champ} />
+              <input
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                class={champ}
+              />
             </label>
             <label class="flex gap-3 text-sm text-blanc/70 md:col-span-2">
-              <input type="checkbox" name="consentement" value="oui" required class="mt-0.5 size-5 shrink-0 accent-rose" />
-              J'accepte que Kagu utilise ces informations uniquement pour gérer ma réservation à l'escape game.
+              <input
+                type="checkbox"
+                name="consentement"
+                value="oui"
+                required
+                class="mt-0.5 size-5 shrink-0 accent-rose"
+              />
+              J'accepte que Kagu utilise ces informations uniquement pour gérer
+              ma réservation à l'escape game.
             </label>
           </div>
         </fieldset>
 
         <div>
-          <button type="submit" class="w-full rounded-full bg-rose px-8 py-5 text-lg font-semibold text-nuit transition hover:bg-blanc disabled:opacity-50 md:w-auto" data-submit>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-rose px-8 py-5 text-lg font-semibold text-nuit transition hover:bg-blanc disabled:opacity-50 md:w-auto"
+            data-submit
+          >
             Confirmer ma réservation
           </button>
-          <p class="mt-3 hidden text-sm text-rose" data-error role="alert"></p>
         </div>
       </form>
 
       <!-- Récapitulatif (collant sur grand écran) -->
       <aside class="lg:sticky lg:top-28 lg:self-start">
         <div class="book-recap rounded-2xl bg-laque p-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">Votre réservation</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-rose">
+            Votre réservation
+          </p>
           <dl class="mt-6 space-y-4">
-            {[["jour", "Jour"], ["creneau", "Heure"], ["mode", "Mode"], ["joueurs", "Joueurs"], ["equipe", "Équipe"]].map(([k, l]) => (
+            {[
+              ["jour", "Jour"],
+              ["creneau", "Heure"],
+              ["mode", "Mode"],
+              ["joueurs", "Joueurs"],
+              ["equipe", "Équipe"],
+            ].map(([k, l]) => (
               <div class="flex items-baseline justify-between gap-4 border-b border-blanc/15 pb-3">
                 <dt class="text-sm text-blanc/60">{l}</dt>
-                <dd class="text-right font-semibold" data-recap={k}>—</dd>
+                <dd class="text-right font-semibold" data-recap={k}>
+                  —
+                </dd>
               </div>
             ))}
           </dl>
-          <p class="mt-6 text-sm text-blanc/70">Gratuit. Moins de 45 minutes ? Un bon de −20 % et une miniature Kagu par joueur vous attendent.</p>
+          <p class="mt-6 text-sm text-blanc/70">
+            Gratuit. Moins de 45 minutes ? Un bon de −20 % et une miniature Kagu
+            par joueur vous attendent.
+          </p>
         </div>
       </aside>
     </div>
   </section>
 
-  <!-- Confirmation, affichée après l'envoi -->
-  <div class="fixed inset-0 z-[70] hidden items-center justify-center bg-nuit/95 p-5 backdrop-blur" data-success role="dialog" aria-modal="true" aria-labelledby="ok-title">
-    <div class="relative max-w-lg text-center">
-      <div class="ok-seal mx-auto flex size-36 items-center justify-center rounded-full border-4 border-rose font-jp text-5xl text-rose">予約</div>
-      <h2 id="ok-title" class="ok-in titre-affiche mt-8 text-5xl">C'est réservé !</h2>
-      <p class="ok-in mt-4 text-lg text-blanc/80" data-success-text></p>
-      <p class="ok-in mt-3 text-sm text-blanc/50" data-local-note hidden>Test en local : la réservation sera réellement envoyée une fois le site en ligne sur Netlify.</p>
-      <a href="/" class="ok-in mt-8 inline-block rounded-full bg-rose px-7 py-4 font-semibold text-nuit">Retour au site</a>
+  <!-- Confirmation animée : elle s'affiche dès qu'on valide, quel que soit le contenu du formulaire -->
+  <div
+    class="fixed inset-0 z-[70] hidden overflow-y-auto"
+    data-success
+    data-lenis-prevent
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ok-title"
+  >
+    <div class="ok-wipe fixed inset-0 bg-nuit"></div>
+    <div class="ok-sun pointer-events-none fixed left-1/2 top-1/2 aspect-square w-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-laque/60"></div>
+    <div
+      class="ok-petals pointer-events-none fixed inset-0 overflow-hidden"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative flex min-h-full items-center justify-center px-5 py-16">
+      <div class="w-full max-w-xl text-center">
+        <!-- Le tampon (hanko) -->
+        <div class="relative mx-auto size-36">
+          <span class="ok-ring absolute inset-0 rounded-2xl border-4 border-rose/60 opacity-0"></span>
+          <div class="ok-seal relative flex size-36 -rotate-6 items-center justify-center rounded-2xl border-4 border-rose bg-laque font-jp text-5xl text-rose shadow-2xl">
+            予約
+          </div>
+        </div>
+
+        <h2
+          id="ok-title"
+          class="titre-affiche mt-10 text-5xl leading-tight md:text-6xl"
+        >
+          {"Réservation confirmée !".split(" ").map((w) => (
+            <span class="ok-word inline-block">{w}&nbsp;</span>
+          ))}
+        </h2>
+        <p class="ok-in mt-4 text-lg text-blanc/80">
+          Votre fratrie est attendue au magasin. Le shogun n'a qu'à bien se
+          tenir.
+        </p>
+
+        <!-- Le billet -->
+        <div class="ok-ticket relative mt-10 overflow-hidden rounded-2xl bg-blanc text-left text-nuit shadow-2xl">
+          <div class="flex items-center justify-between gap-4 bg-rose px-6 py-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.25em] text-laque">
+                Billet · escape game Kagu
+              </p>
+              <p class="mt-1 text-xl font-bold" data-ok-num></p>
+            </div>
+            <span class="font-jp text-3xl text-laque" aria-hidden="true">
+              脱出
+            </span>
+          </div>
+          <div class="relative border-t-2 border-dashed border-nuit/20">
+            <span class="absolute -left-3 -top-3 size-6 rounded-full bg-nuit"></span>
+            <span class="absolute -right-3 -top-3 size-6 rounded-full bg-nuit"></span>
+          </div>
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-4 px-6 py-6">
+            {[
+              ["jour", "Jour", "col-span-2"],
+              ["creneau", "Heure", ""],
+              ["mode", "Mode", ""],
+              ["equipe", "Équipe", ""],
+              ["joueurs", "Joueurs", ""],
+            ].map(([k, l, c]) => (
+              <div class={"ok-line " + c}>
+                <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-nuit/50">
+                  {l}
+                </dt>
+                <dd class="mt-1 text-lg font-semibold" data-ok={k}></dd>
+              </div>
+            ))}
+          </dl>
+          <p class="border-t border-nuit/10 px-6 py-4 text-sm text-nuit/60">
+            Présentez-vous 10 minutes avant le début de la partie.
+          </p>
+        </div>
+
+        <div class="ok-in mt-10 flex flex-wrap justify-center gap-4">
+          <a
+            href="/"
+            class="rounded-full bg-rose px-7 py-4 font-semibold text-nuit transition hover:bg-blanc"
+          >
+            Retour au site
+          </a>
+          <button
+            type="button"
+            class="rounded-full border border-blanc/40 px-7 py-4 font-semibold transition hover:border-rose hover:text-rose"
+            data-ok-again
+          >
+            Réserver un autre créneau
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </Layout>
 
 <script>
-  import { gsap, reduceMotion } from "../scripts/motion.js";
+  import { gsap, reduceMotion, scrollToTop } from "../scripts/motion.js";
 
   const form = document.querySelector("[data-form]");
   const submit = document.querySelector("[data-submit]");
-  const error = document.querySelector("[data-error]");
   const success = document.querySelector("[data-success]");
 
   // Entrée de page
   if (!reduceMotion) {
-    gsap.from(".book-in", { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out" });
-    gsap.from(".book-bg", { x: 120, opacity: 0, duration: 1.6, ease: "power3.out" });
-    gsap.from(".book-step, .book-recap", { y: 50, opacity: 0, duration: 0.9, stagger: 0.1, delay: 0.3, ease: "power3.out" });
+    gsap.from(".book-in", {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.1,
+      ease: "power3.out",
+    });
+    gsap.from(".book-bg", {
+      x: 120,
+      opacity: 0,
+      duration: 1.6,
+      ease: "power3.out",
+    });
+    gsap.from(".book-step, .book-recap", {
+      y: 50,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.1,
+      delay: 0.3,
+      ease: "power3.out",
+    });
   }
 
   // Met à jour le récapitulatif à chaque choix
@@ -173,7 +403,12 @@ const champ =
       const txt = v ? String(v) : "—";
       if (dd.textContent !== txt) {
         dd.textContent = txt;
-        if (!reduceMotion && v) gsap.fromTo(dd, { y: 8, opacity: 0, color: "#FFBABA" }, { y: 0, opacity: 1, color: "#FFFFFF", duration: 0.5 });
+        if (!reduceMotion && v)
+          gsap.fromTo(
+            dd,
+            { y: 8, opacity: 0, color: "#FFBABA" },
+            { y: 0, opacity: 1, color: "#FFFFFF", duration: 0.5 },
+          );
       }
     });
   };
@@ -183,47 +418,169 @@ const champ =
   // Petit rebond sur la carte choisie
   form.addEventListener("change", (e) => {
     if (e.target.type === "radio" && !reduceMotion) {
-      gsap.fromTo(e.target.closest("label"), { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
+      gsap.fromTo(
+        e.target.closest("label"),
+        { scale: 0.94 },
+        { scale: 1, duration: 0.5, ease: "back.out(3)" },
+      );
     }
   });
 
-  // Envoi vers Netlify Forms sans quitter la page
-  form.addEventListener("submit", async (e) => {
+  // Validation : la confirmation s'affiche toujours (réservation fictive).
+  // Si le site est sur Netlify, les infos sont quand même envoyées en arrière-plan.
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    error.classList.add("hidden");
-    submit.disabled = true;
-    submit.textContent = "Envoi…";
-
     const data = new FormData(form);
-    const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-    try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data).toString(),
-      });
-      if (!res.ok && !isLocal) throw new Error(res.status);
-      showSuccess(data, isLocal && !res.ok);
-    } catch (err) {
-      if (isLocal) return showSuccess(data, true);
-      error.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.";
-      error.classList.remove("hidden");
-      submit.disabled = false;
-      submit.textContent = "Confirmer ma réservation";
-    }
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(data).toString(),
+    }).catch(() => {});
+    showSuccess(data);
   });
 
-  function showSuccess(data, local) {
-    document.querySelector("[data-success-text]").textContent =
-      `L'équipe « ${data.get("equipe")} » est attendue le ${data.get("jour")} à ${data.get("creneau").replace(":", " h ")}, en mode ${data.get("mode")}. Présentez-vous 10 minutes avant le début de la partie.`;
-    document.querySelector("[data-local-note]").hidden = !local;
-    success.classList.replace("hidden", "flex");
-    if (!reduceMotion) {
-      gsap.timeline()
-        .from(success, { opacity: 0, duration: 0.4 })
-        .from(".ok-seal", { scale: 2.5, rotate: -25, opacity: 0, duration: 0.6, ease: "back.out(1.6)" })
-        .from(".ok-in", { y: 30, opacity: 0, stagger: 0.1, duration: 0.6, ease: "power3.out" }, "-=0.2");
+  // Valeurs affichées sur le billet, avec un texte par défaut si le champ est vide
+  const valeur = (data, k) => {
+    const v = data.get(k);
+    if (!v)
+      return {
+        jour: "Samedi 19 février 2028",
+        creneau: "15 h 00",
+        mode: "Voyageur",
+        equipe: "Les Ronin",
+        joueurs: "4",
+      }[k];
+    return k === "creneau" ? String(v).replace(":", " h ") : String(v);
+  };
+
+  function showSuccess(data) {
+    document.querySelector("[data-ok-num]").textContent =
+      "N° KG-" + Math.floor(1000 + Math.random() * 9000);
+    document
+      .querySelectorAll("[data-ok]")
+      .forEach((dd) => (dd.textContent = valeur(data, dd.dataset.ok)));
+    success.classList.replace("hidden", "block");
+    success.scrollTop = 0;
+    if (reduceMotion) return;
+
+    // Le cercle part du bouton et recouvre l'écran
+    const r = submit.getBoundingClientRect();
+    const cx = r.left + r.width / 2,
+      cy = r.top + r.height / 2;
+    const tl = gsap.timeline();
+    tl.fromTo(
+      ".ok-wipe",
+      { clipPath: `circle(0px at ${cx}px ${cy}px)` },
+      {
+        clipPath: `circle(150vmax at ${cx}px ${cy}px)`,
+        duration: 0.8,
+        ease: "power3.inOut",
+      },
+    )
+      .from(
+        ".ok-sun",
+        { scale: 0, opacity: 0, duration: 1, ease: "power2.out" },
+        0.4,
+      )
+      // Le tampon s'écrase, l'écran tremble, l'encre s'étale
+      .from(
+        ".ok-seal",
+        {
+          scale: 3,
+          rotate: -30,
+          opacity: 0,
+          duration: 0.45,
+          ease: "power4.in",
+        },
+        0.7,
+      )
+      .to(
+        ".ok-seal",
+        { x: "+=6", yoyo: true, repeat: 5, duration: 0.04, ease: "none" },
+        1.15,
+      )
+      .fromTo(
+        ".ok-ring",
+        { scale: 1, opacity: 1 },
+        { scale: 2.2, opacity: 0, duration: 0.8, ease: "power2.out" },
+        1.15,
+      )
+      .add(petales, 1.15)
+      .from(
+        ".ok-word",
+        {
+          yPercent: 100,
+          opacity: 0,
+          rotate: 6,
+          stagger: 0.08,
+          duration: 0.6,
+          ease: "back.out(1.7)",
+        },
+        1.3,
+      )
+      .from(
+        ".ok-in",
+        { y: 24, opacity: 0, stagger: 0.12, duration: 0.6, ease: "power3.out" },
+        1.55,
+      )
+      // Le billet se déroule
+      .from(
+        ".ok-ticket",
+        {
+          y: 80,
+          rotateX: -60,
+          opacity: 0,
+          transformOrigin: "top center",
+          duration: 0.9,
+          ease: "power3.out",
+        },
+        1.6,
+      )
+      .from(
+        ".ok-line",
+        { x: -16, opacity: 0, stagger: 0.08, duration: 0.4 },
+        2.0,
+      );
+  }
+
+  // Pétales de cerisier qui jaillissent du tampon puis retombent
+  function petales() {
+    const zone = document.querySelector(".ok-petals");
+    zone.innerHTML = "";
+    const seal = document.querySelector(".ok-seal").getBoundingClientRect();
+    const x0 = seal.left + seal.width / 2,
+      y0 = seal.top + seal.height / 2;
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement("span");
+      p.style.cssText = `position:absolute;left:${x0}px;top:${y0}px;width:${8 + Math.random() * 8}px;height:${10 + Math.random() * 8}px;border-radius:100% 0;background:${Math.random() > 0.3 ? "#FFBABA" : "#FFFFFF"};`;
+      zone.appendChild(p);
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 120 + Math.random() * 320;
+      gsap
+        .timeline()
+        .to(p, {
+          x: Math.cos(angle) * dist,
+          y: Math.sin(angle) * dist - 80,
+          rotate: Math.random() * 360,
+          duration: 0.7,
+          ease: "power3.out",
+        })
+        .to(p, {
+          y: `+=${window.innerHeight * 0.8}`,
+          x: `+=${(Math.random() - 0.5) * 200}`,
+          rotate: `+=${Math.random() * 540}`,
+          opacity: 0,
+          duration: 2.5 + Math.random() * 1.5,
+          ease: "power1.in",
+        });
     }
   }
+
+  // Fermer la confirmation et repartir d'un formulaire vide
+  document.querySelector("[data-ok-again]").addEventListener("click", () => {
+    form.reset();
+    updateRecap();
+    success.classList.replace("block", "hidden");
+    scrollToTop();
+  });
 </script>
